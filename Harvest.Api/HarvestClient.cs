@@ -177,7 +177,7 @@ namespace Harvest.Api
                 .SendAsync<AccountsResponse>(_httpClient, cancellationToken);
         }
 
-        public async Task<TimeEntriesResponse> GetTimeEntriesAsync(long? userId = null, long? clientId = null, long? projectId = null, bool? isBilled = null,
+        public async Task<TimeEntriesResponse> GetTimeEntriesAsync(long? userId = null, long? clientId = null, long? projectId = null, long? taskId = null, bool? isBilled = null,
             DateTime? updatedSince = null, DateTime? fromDate = null, DateTime? toDate = null, int? page = null, int? perPage = null, long? accountId = null, CancellationToken cancellationToken = default)
         {
             await RefreshTokenIsNeeded();
@@ -186,6 +186,7 @@ namespace Harvest.Api
                 .Query("user_id", userId)
                 .Query("client_id", clientId)
                 .Query("project_id", projectId)
+                .Query("task_id", taskId)
                 .Query("is_billed", isBilled)
                 .Query("from", fromDate, true)
                 .Query("to", toDate, true)
@@ -478,8 +479,8 @@ namespace Harvest.Api
         }
 
         public async Task<Project> UpdateProjectAsync(long projectId, long? clientId = null, string name = null, bool? isActive = null, bool? isBillable = null,
-            string billBy = "none", string code = null, bool? isFixedFee = null, decimal? hourlyRate = null, decimal? budget = null,
-            string budgetBy = "none", bool? budgetIsMonthly = null, bool? notifyWhenOverBudget = null, bool? overBudgetNotificationPercentage = null,
+            string billBy = null, string code = null, bool? isFixedFee = null, decimal? hourlyRate = null, decimal? budget = null,
+            string budgetBy = null, bool? budgetIsMonthly = null, bool? notifyWhenOverBudget = null, bool? overBudgetNotificationPercentage = null,
             bool? showBudgetToAll = null, decimal? costBudget = null, bool? costBudgetIncludeExpenses = null,
             decimal? fee = null, string notes = null, DateTime? startsOn = null, DateTime? endsOn = null,
             long? accountId = null, CancellationToken cancellationToken = default)
@@ -743,7 +744,7 @@ namespace Harvest.Api
                 .SendAsync<UserDetails>(_httpClient, cancellationToken);
         }
 
-        public async Task<UserDetails> UpdateUser(int userId, string firstName = null, string lastName = null, string email = null,
+        public async Task<UserDetails> UpdateUser(long userId, string firstName = null, string lastName = null, string email = null,
             string telephone = null, string timezone = null, bool? hasAccessToAllFutureProjects = null,
             bool? isContractor = null, bool? isAdmin = null, bool? isProjectManager = null,
             bool? canSeeRates = null, bool? canCreateProjects = null, bool? canCreateInvoices = null,
